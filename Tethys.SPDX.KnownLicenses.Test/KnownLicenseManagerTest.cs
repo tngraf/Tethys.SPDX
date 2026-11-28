@@ -30,7 +30,7 @@ namespace Tethys.SPDX.KnownLicenses.Test
         {
             var mgr = new KnownLicenseManager();
             Assert.AreEqual(0, mgr.Licenses.Count);
-            mgr.LoadSpdxSourceFiles(@"..\..\..\..\license-list-data\details");
+            mgr.LoadSpdxSourceFiles("../../../../license-list-data/details");
             Assert.IsTrue(mgr.Licenses.Count > 10);
         }
 
@@ -42,7 +42,7 @@ namespace Tethys.SPDX.KnownLicenses.Test
         {
             var mgr = new KnownLicenseManager();
             var list = mgr.LoadSpdxLicenseList(
-                @"..\..\..\..\license-list-data\licenses.json");
+                "../../../../license-list-data/licenses.json");
             Assert.IsNotNull(list);
             Assert.IsTrue(list.Licenses.Count > 400);
         }
@@ -55,7 +55,7 @@ namespace Tethys.SPDX.KnownLicenses.Test
         {
             var mgr = new KnownLicenseManager();
             var list = mgr.LoadSpdxExceptionList(
-                @"..\..\..\..\license-list-data\exceptions.json");
+                "../../../../license-list-data/exceptions.json");
             Assert.IsNotNull(list);
             Assert.IsTrue(list.Exceptions.Count > 30);
         }

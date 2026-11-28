@@ -31,12 +31,12 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
         /// <summary>
         /// The expected data path for the SPDX license data.
         /// </summary>
-        private const string ExpectedDataPath = @"..\..\..\..\license-list-data";
+        private const string ExpectedDataPath = "../../../../license-list-data";
 
         /// <summary>
         /// A test SPDX file.
         /// </summary>
-        private const string JsonFileSpdxDocument = @"..\..\..\..\Testdata\only_document.spdx.json";
+        private const string JsonFileSpdxDocument = "../../../../TestData/only_document.spdx.json";
 
         /// <summary>
         /// Gets an initialized instance of a known license manager.
@@ -942,7 +942,7 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
         [TestMethod]
         public void TestReadFullSpdxDocumentSuccess()
         {
-            const string JsonFileFullTest = @"..\..\..\..\Testdata\fulltest.spdx.json";
+            const string JsonFileFullTest = "../../../../TestData/fulltest.spdx.json";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
             var spdxDoc = reader.ReadFromFile(JsonFileFullTest);
@@ -955,7 +955,7 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
         {
             // Official SPDX JSON example, take from
             // https://github.com/spdx/spdx-spec/blob/development/v2.3.1/examples/SPDXJSONExample-v2.3.spdx.json
-            const string SpdxExampleFile = @"..\..\..\..\Testdata\SPDXJSONExample-v2.3.spdx.json";
+            const string SpdxExampleFile = "../../../../TestData/SPDXJSONExample-v2.3.spdx.json";
 
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
@@ -983,7 +983,7 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
         [TestMethod]
         public void TestReadFossologyResult1Success()
         {
-            const string JsonFile = @"..\..\..\..\Testdata\SPDX2_Gaurav.spdx.json";
+            const string JsonFile = "../../../../TestData/SPDX2_Gaurav.spdx.json";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
             var spdxDoc = reader.ReadFromFile(JsonFile);
