@@ -28,7 +28,7 @@ Dependency order (bottom → top):
 | `Tethys.SPDX.Writer` | ns2.0 | `JsonWriter` | KnownLicenses, Model, Newtonsoft |
 
 Other:
-- `*.Test` — MSTest. ExpressionParser.Test, Model.Test: net8.0. KnownLicenses.Test, SimpleSpdxParser.Test: `netframework48;net8.0` → Windows only.
+- `*.Test` — MSTest, all net8.0. No .NET Framework targets. Libs stay `netstandard2.0` so .NET Framework consumers still work.
 - `SpdxParserDemo`, `SpdxWriterDemo` — net8.0 console demos.
 - `license-list-data/` — vendored copy of spdx/license-list-data JSON (`licenses.json`, `exceptions.json`, `details/`, `exceptions/`). Generated upstream data. Don't hand-edit.
 - `TestData/` — sample SPDX docs (RDF + JSON, mostly FOSSology output).
