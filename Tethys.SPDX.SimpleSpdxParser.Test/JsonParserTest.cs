@@ -751,7 +751,6 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(JsonSerializationException))]
         public void TestReadLineCharPointerInvalidValue()
         {
             const string Json = @"{
@@ -776,11 +775,10 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
             }";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
-            reader.ReadFromString(Json);
+            Assert.ThrowsExactly<JsonSerializationException>(() => reader.ReadFromString(Json));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(JsonSerializationException))]
         public void TestReadLineCharPointerNullValue()
         {
             const string Json = @"{
@@ -805,11 +803,10 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
             }";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
-            reader.ReadFromString(Json);
+            Assert.ThrowsExactly<JsonSerializationException>(() => reader.ReadFromString(Json));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(JsonSerializationException))]
         public void TestReadByteOffsetPointerInvalidValue()
         {
             const string Json = @"{
@@ -834,11 +831,10 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
             }";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
-            reader.ReadFromString(Json);
+            Assert.ThrowsExactly<JsonSerializationException>(() => reader.ReadFromString(Json));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(JsonSerializationException))]
         public void TestReadByteOffsetPointerNullValue()
         {
             const string Json = @"{
@@ -863,11 +859,10 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
             }";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
-            reader.ReadFromString(Json);
+            Assert.ThrowsExactly<JsonSerializationException>(() => reader.ReadFromString(Json));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(SpdxExpressionException))]
         public void TestReadInvalidLicenseFail()
         {
             const string Json = @"{
@@ -876,7 +871,7 @@ namespace Tethys.SPDX.SimpleSpdxParser.Test
             }";
             var knownLicenseManager = GetKnownLicenseManager();
             var reader = new JsonParser(knownLicenseManager);
-            reader.ReadFromString(Json);
+            Assert.ThrowsExactly<SpdxExpressionException>(() => reader.ReadFromString(Json));
         }
 
         [TestMethod]

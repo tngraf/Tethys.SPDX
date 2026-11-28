@@ -21,11 +21,9 @@ namespace Tethys.SPDX.ExpressionParser.Test
     public class TokenTest
     {
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestTokenInvalidArgs()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new Token(TokenType.Exception, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new Token(TokenType.Exception, null));
         }
 
         [TestMethod]

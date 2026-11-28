@@ -118,32 +118,40 @@ namespace Tethys.SPDX.ExpressionParser.Test
         } // IsSpdxException()
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestParseNoExpression()
         {
-            SpdxExpressionParser.Parse(null, null, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() =>
+            {
+                SpdxExpressionParser.Parse(null, null, null);
+            });
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestParseNoExpressionChecker()
         {
-            SpdxExpressionParser.Parse("MIT", null, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() =>
+            {
+                SpdxExpressionParser.Parse("MIT", null, null);
+            });
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestParseNoExceptionChecker()
         {
-            SpdxExpressionParser.Parse("MIT", this.IsSpdxIdentifier, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() =>
+            {
+                SpdxExpressionParser.Parse("MIT", this.IsSpdxIdentifier, null);
+            });
         }
 
         [TestMethod]
-        [ExpectedException(typeof(SpdxExpressionException))]
         public void TestEmptyExpression()
         {
-            SpdxExpressionParser.Parse(
-                " ", this.IsSpdxIdentifier, this.IsSpdxException);
+            Assert.ThrowsExactly<SpdxExpressionException>(() =>
+            {
+                SpdxExpressionParser.Parse(
+                    " ", this.IsSpdxIdentifier, this.IsSpdxException);
+            });
         }
 
         /// <summary>
@@ -154,7 +162,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
         [TestMethod]
         public void TestExpressionEndingAndOperator()
         {
-            var ex = Assert.ThrowsException<SpdxExpressionException>(
+            var ex = Assert.ThrowsExactly<SpdxExpressionException>(
                 () => SpdxExpressionParser.Parse(
                     "MIT AND", this.IsSpdxIdentifier, this.IsSpdxException));
             Assert.AreEqual("Unexpected end of expression, license expected.", ex.Message);
@@ -175,11 +183,13 @@ namespace Tethys.SPDX.ExpressionParser.Test
         [DataRow("MIT OR ISC AND")]
         [DataRow("(MIT OR ISC) AND")]
         [DataRow("MIT WITH Autoconf-exception-2.0 OR")]
-        [ExpectedException(typeof(SpdxExpressionException))]
         public void TestExpressionEndingInOperator(string expression)
         {
-            SpdxExpressionParser.Parse(
-                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            Assert.ThrowsExactly<SpdxExpressionException>(() =>
+            {
+                SpdxExpressionParser.Parse(
+                    expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            });
         } // TestExpressionEndingInOperator()
 
         /// <summary>
@@ -196,11 +206,13 @@ namespace Tethys.SPDX.ExpressionParser.Test
         [DataRow("MIT OR OR ISC")]
         [DataRow("()")]
         [DataRow("Autoconf-exception-2.0")]
-        [ExpectedException(typeof(SpdxExpressionException))]
         public void TestInvalidMissingOperand(string expression)
         {
-            SpdxExpressionParser.Parse(
-                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            Assert.ThrowsExactly<SpdxExpressionException>(() =>
+            {
+                SpdxExpressionParser.Parse(
+                    expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            });
         } // TestInvalidMissingOperand()
 
         /// <summary>
@@ -215,17 +227,19 @@ namespace Tethys.SPDX.ExpressionParser.Test
         [DataRow("MIT WITH ISC")]
         [DataRow("(MIT OR ISC))")]
         [DataRow("(MIT OR ISC) (ISC)")]
-        [ExpectedException(typeof(SpdxExpressionException))]
         public void TestTrailingGarbage(string expression)
         {
-            SpdxExpressionParser.Parse(
-                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            Assert.ThrowsExactly<SpdxExpressionException>(() =>
+            {
+                SpdxExpressionParser.Parse(
+                    expression, this.IsSpdxIdentifier, this.IsSpdxException);
+            });
         } // TestTrailingGarbage()
 
         [TestMethod]
         public void TestTrailingGarbageMessage()
         {
-            var ex = Assert.ThrowsException<SpdxExpressionException>(
+            var ex = Assert.ThrowsExactly<SpdxExpressionException>(
                 () => SpdxExpressionParser.Parse(
                     "MIT ISC", this.IsSpdxIdentifier, this.IsSpdxException));
             Assert.AreEqual("Unexpected token: ISC", ex.Message);
@@ -242,7 +256,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
         [DataRow("((MIT OR ISC)")]
         public void TestUnbalancedScope(string expression)
         {
-            var ex = Assert.ThrowsException<SpdxExpressionException>(
+            var ex = Assert.ThrowsExactly<SpdxExpressionException>(
                 () => SpdxExpressionParser.Parse(
                     expression, this.IsSpdxIdentifier, this.IsSpdxException));
             Assert.AreEqual("Unexpected end of expression.", ex.Message);
@@ -549,7 +563,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
             {
                 SpdxExpressionParser.Parse(
                     "XXX-2.0+", this.IsSpdxIdentifier, this.IsSpdxException);
-                Assert.IsTrue(false, "Exception was not caught!");
+                Assert.Fail("Exception was not caught!");
             }
             catch (SpdxExpressionException ex)
             {
@@ -571,7 +585,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
             {
                 SpdxExpressionParser.Parse(
                     "GLP-2.0", this.IsSpdxIdentifier, this.IsSpdxException);
-                Assert.IsTrue(false, "Exception was not caught!");
+                Assert.Fail("Exception was not caught!");
             }
             catch (SpdxExpressionException ex)
             {
@@ -586,7 +600,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
             {
                 SpdxExpressionParser.Parse(
                     "GPL_2.0", this.IsSpdxIdentifier, this.IsSpdxException);
-                Assert.IsTrue(false, "Exception was not caught!");
+                Assert.Fail("Exception was not caught!");
             }
             catch (SpdxExpressionException ex)
             {
@@ -601,7 +615,7 @@ namespace Tethys.SPDX.ExpressionParser.Test
             {
                 SpdxExpressionParser.Parse(
                     "GPL-2.0 with linking-exception", this.IsSpdxIdentifier, this.IsSpdxException);
-                Assert.IsTrue(false, "Exception was not caught!");
+                Assert.Fail("Exception was not caught!");
             }
             catch (SpdxExpressionException ex)
             {

@@ -22,11 +22,9 @@ namespace Tethys.SPDX.ExpressionParser.Test
     public class SpdxExpressionTest
     {
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestLicenseExpressionInvalidArgs()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxLicenseExpression(null, false);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxLicenseExpression(null, false));
         }
 
         [TestMethod]
@@ -55,11 +53,9 @@ namespace Tethys.SPDX.ExpressionParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestLicenseReferenceInvalidArgs()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxLicenseReference(null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxLicenseReference(null));
         }
 
         [TestMethod]
@@ -76,21 +72,17 @@ namespace Tethys.SPDX.ExpressionParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestWithExpressionNoExpression()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxWithExpression(null, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxWithExpression(null, null));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestWithExpressionNoException()
         {
             var license = new SpdxLicenseExpression("Apache-2.0", false);
 
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxWithExpression(license, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxWithExpression(license, null));
         }
 
         [TestMethod]
@@ -104,21 +96,17 @@ namespace Tethys.SPDX.ExpressionParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestAndExpressionNoLeftExpression()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxAndExpression(null, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxAndExpression(null, null));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestAndExpressionNoRightExpression()
         {
             var left = new SpdxLicenseExpression("Apache-2.0", false);
 
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxAndExpression(left, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxAndExpression(left, null));
         }
 
         [TestMethod]
@@ -132,21 +120,17 @@ namespace Tethys.SPDX.ExpressionParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestOrExpressionNoLeftExpression()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxOrExpression(null, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxOrExpression(null, null));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestOrExpressionNoRightExpression()
         {
             var left = new SpdxLicenseExpression("Apache-2.0", false);
 
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxOrExpression(left, null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxOrExpression(left, null));
         }
 
         [TestMethod]
@@ -160,11 +144,9 @@ namespace Tethys.SPDX.ExpressionParser.Test
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
         public void TestScopedExpressionNoExpression()
         {
-            // ReSharper disable once ObjectCreationAsStatement
-            new SpdxScopedExpression(null);
+            Assert.ThrowsExactly<ArgumentNullException>(() => new SpdxScopedExpression(null));
         }
 
 
