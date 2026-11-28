@@ -7,7 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
 [![CI](https://github.com/tngraf/Tethys.SPDX/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/tngraf/Tethys.SPDX/actions/workflows/ci.yml)
-[![Nuget](https://img.shields.io/badge/nuget-2.3.0-brightgreen.svg)](https://www.nuget.org/packages/Tethys.SPDX.KnownLicenses/2.1.3)
+[![Nuget](https://img.shields.io/badge/nuget-2.3.0-brightgreen.svg)](https://www.nuget.org/packages/Tethys.SPDX.KnownLicenses/2.3.0)
 [![REUSE status](https://api.reuse.software/badge/git.fsfe.org/reuse/api)](https://api.reuse.software/info/git.fsfe.org/reuse/api)
 [![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-brightgreen)](https://github.com/tngraf/Tethys.SPDX/blob/master/SBOM/sbom.cyclonedx.xml)
 

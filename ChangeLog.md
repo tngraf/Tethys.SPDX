@@ -5,14 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 # Tethys.SPDX
 
-## NEXT
+## 2.3.0 (2026-11-28)
 
 * Fix stack overflow in `SpdxExpressionParser.Parse` on expressions ending in `AND`/`OR` (#10).
 * Behavior change: malformed expressions now throw `SpdxExpressionException` instead of being
   parsed leniently:
   * missing operand, e.g. `MIT AND`, `(MIT AND)`, `AND MIT`, `()`.
   * trailing tokens, e.g. `MIT ISC`, `MIT )`, `MIT WITH`.
-* SUpport .net 10
+* Support .net 10
 
 ## 2.2.0 (2026-04-14)
 
