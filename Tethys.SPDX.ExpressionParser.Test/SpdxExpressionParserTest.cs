@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // <copyright file="SpdxExpressionParserTest.cs" company="Tethys">
-//   Copyright (C) 2023-2025 T. Graf
+//   Copyright (C) 2023-2026 T. Graf
 // </copyright>
 //
 // Licensed under the Apache License, Version 2.0.
@@ -145,6 +145,108 @@ namespace Tethys.SPDX.ExpressionParser.Test
             SpdxExpressionParser.Parse(
                 " ", this.IsSpdxIdentifier, this.IsSpdxException);
         }
+
+        /// <summary>
+        /// Regression test for issue #10: the exact case from the issue
+        /// must throw a <see cref="SpdxExpressionException"/> with a
+        /// meaningful message.
+        /// </summary>
+        [TestMethod]
+        public void TestExpressionEndingAndOperator()
+        {
+            var ex = Assert.ThrowsException<SpdxExpressionException>(
+                () => SpdxExpressionParser.Parse(
+                    "MIT AND", this.IsSpdxIdentifier, this.IsSpdxException));
+            Assert.AreEqual("Unexpected end of expression, license expected.", ex.Message);
+        } // TestExpressionEndingAndOperator()
+
+        /// <summary>
+        /// Regression test for issue #10: an expression ending in an operator
+        /// must throw a <see cref="SpdxExpressionException"/> instead of
+        /// recursing endlessly (uncatchable <see cref="StackOverflowException"/>).
+        /// </summary>
+        /// <param name="expression">The malformed expression.</param>
+        [TestMethod]
+        [DataRow("MIT AND")]
+        [DataRow("MIT OR")]
+        [DataRow("mit and")]
+        [DataRow("MIT AND ISC AND")]
+        [DataRow("MIT OR ISC OR")]
+        [DataRow("MIT OR ISC AND")]
+        [DataRow("(MIT OR ISC) AND")]
+        [DataRow("MIT WITH Autoconf-exception-2.0 OR")]
+        [ExpectedException(typeof(SpdxExpressionException))]
+        public void TestExpressionEndingInOperator(string expression)
+        {
+            SpdxExpressionParser.Parse(
+                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+        } // TestExpressionEndingInOperator()
+
+        /// <summary>
+        /// An operator or scope without a license operand must throw
+        /// a <see cref="SpdxExpressionException"/>.
+        /// </summary>
+        /// <param name="expression">The malformed expression.</param>
+        [TestMethod]
+        [DataRow("AND MIT")]
+        [DataRow("OR")]
+        [DataRow("(MIT AND)")]
+        [DataRow("MIT AND )")]
+        [DataRow("MIT AND AND ISC")]
+        [DataRow("MIT OR OR ISC")]
+        [DataRow("()")]
+        [DataRow("Autoconf-exception-2.0")]
+        [ExpectedException(typeof(SpdxExpressionException))]
+        public void TestInvalidMissingOperand(string expression)
+        {
+            SpdxExpressionParser.Parse(
+                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+        } // TestInvalidMissingOperand()
+
+        /// <summary>
+        /// Tokens left over after a complete expression must throw
+        /// a <see cref="SpdxExpressionException"/>.
+        /// </summary>
+        /// <param name="expression">The malformed expression.</param>
+        [TestMethod]
+        [DataRow("MIT ISC")]
+        [DataRow("MIT )")]
+        [DataRow("MIT WITH")]
+        [DataRow("MIT WITH ISC")]
+        [DataRow("(MIT OR ISC))")]
+        [DataRow("(MIT OR ISC) (ISC)")]
+        [ExpectedException(typeof(SpdxExpressionException))]
+        public void TestTrailingGarbage(string expression)
+        {
+            SpdxExpressionParser.Parse(
+                expression, this.IsSpdxIdentifier, this.IsSpdxException);
+        } // TestTrailingGarbage()
+
+        [TestMethod]
+        public void TestTrailingGarbageMessage()
+        {
+            var ex = Assert.ThrowsException<SpdxExpressionException>(
+                () => SpdxExpressionParser.Parse(
+                    "MIT ISC", this.IsSpdxIdentifier, this.IsSpdxException));
+            Assert.AreEqual("Unexpected token: ISC", ex.Message);
+        } // TestTrailingGarbageMessage()
+
+        /// <summary>
+        /// A scope that is not closed must throw
+        /// a <see cref="SpdxExpressionException"/>.
+        /// </summary>
+        /// <param name="expression">The malformed expression.</param>
+        [TestMethod]
+        [DataRow("(MIT")]
+        [DataRow("(MIT AND ISC")]
+        [DataRow("((MIT OR ISC)")]
+        public void TestUnbalancedScope(string expression)
+        {
+            var ex = Assert.ThrowsException<SpdxExpressionException>(
+                () => SpdxExpressionParser.Parse(
+                    expression, this.IsSpdxIdentifier, this.IsSpdxException));
+            Assert.AreEqual("Unexpected end of expression.", ex.Message);
+        } // TestUnbalancedScope()
 
         [TestMethod]
         public void TestSimple()
