@@ -67,6 +67,7 @@ dotnet run --project .\SpdxParserDemo\SpdxParserDemo.csproj .\TestData\SPDXJSONE
 Packaging: libs have `GeneratePackageOnBuild=true`. `GetPackages.ps1` copies Release `*.nupkg` → `./packages`; `PublishPackages.ps1` pushes to nuget.org (needs `$env:NuGetApiKey`). Never run publish unless explicitly asked.
 
 CI: GitHub Actions `.github/workflows/dotnet-desktop.yml` (windows-latest, `dotnet test`, Debug+Release), AppVeyor `appveyor.yml` (build only).
+Actions pinned to full commit SHA + version comment (`uses: owner/action@<40-char sha> # vX.Y.Z`). Never use tags/branches. Resolve SHA via `gh api repos/<owner>/<action>/git/ref/tags/<tag>` (dereference annotated tags).
 
 ## CONVENTIONS
 
