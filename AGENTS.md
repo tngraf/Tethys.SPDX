@@ -38,9 +38,10 @@ Other:
 Gotchas:
 - Two different `SpdxParsingOptions`: `Tethys.SPDX.ExpressionParser.SpdxParsingOptions` ([Flags] enum: `AllowUnknownLicenses`, `AllowUnknownExceptions`) vs `Tethys.SPDX.Model.SpdxParsingOptions` (class, `LoadExternalDocuments`). Don't mix up.
 - Expression parser is hand-written recursive descent on space-split tokens. Precedence: `WITH` > `AND` > `OR` (since 2.1.3). Must stay re-entrant/thread safe (since 2.2.0): all state in private `ParserContext`, no static mutable fields.
-- `GetNextToken` does not advance past last token → returns null but `GetCurrentToken` still returns last token. Trailing `AND`/`OR` → infinite recursion/stack overflow (current branch, issue #10). Callers must handle null tokens.
+- End of input: `GetNextToken` advances up to `Tokens.Length`; `GetCurrentToken` then returns null. Always use `?.Type`. Malformed input (missing operand, trailing tokens, unclosed scope) must throw `SpdxExpressionException`, never return null/partial AST (issue #10).
+- Deep nesting `((((…` still recursion-based → possible uncatchable stack overflow. No depth limit yet.
 - Expression parser only used by `DataManager` (SimpleSpdxParser) outside tests.
-- Some `ProjectReference`s use `Tethys.Spdx.Model` / `Tethys.Spdx.Support` casing → works only on case-insensitive FS.
+- `ProjectReference` paths must match folder casing exactly (`Tethys.SPDX.*`, not `Tethys.Spdx.*`) → case-sensitive FS on Linux/macOS.
 - Tests use relative Windows paths `..\..\..\..\license-list-data` and `TestData` → run from test bin dir, Windows only.
 - JSON: Model/SimpleSpdxParser/Writer = Newtonsoft (heavy custom converters, no plan to migrate). KnownLicenses/Interfaces = System.Text.Json. Don't add Newtonsoft to packages that don't have it.
 

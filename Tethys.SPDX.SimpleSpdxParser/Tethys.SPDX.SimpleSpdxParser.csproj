@@ -30,8 +30,8 @@ SPDX-License-Identifier: Apache-2.0
 
     <ItemGroup>
         <ProjectReference Include="..\Tethys.SPDX.KnownLicenses\Tethys.SPDX.KnownLicenses.csproj" />
-        <ProjectReference Include="..\Tethys.Spdx.Model\Tethys.Spdx.Model.csproj" />
-        <ProjectReference Include="..\Tethys.Spdx.Support\Tethys.Spdx.Support.csproj" />
+        <ProjectReference Include="..\Tethys.SPDX.Model\Tethys.SPDX.Model.csproj" />
+        <ProjectReference Include="..\Tethys.SPDX.Support\Tethys.SPDX.Support.csproj" />
         <None Include="..\README.md" Pack="true" PackagePath="\" />
         <None Include="..\tethys_spdx_icon.png">
             <Pack>True</Pack>
