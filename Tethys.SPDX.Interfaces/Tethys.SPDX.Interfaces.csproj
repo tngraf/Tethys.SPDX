@@ -1,12 +1,12 @@
 ﻿<!-- 
-SPDX-FileCopyrightText: (c) 2019-2023 T. Graf
+SPDX-FileCopyrightText: (c) 2019-202^6 T. Graf
 SPDX-License-Identifier: Apache-2.0
 -->
 
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;net6.0;net8.0</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net6.0;net8.0;net10.0</TargetFrameworks>
 		<CodeAnalysisRuleSet>..\Dotnet.ruleset</CodeAnalysisRuleSet>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>

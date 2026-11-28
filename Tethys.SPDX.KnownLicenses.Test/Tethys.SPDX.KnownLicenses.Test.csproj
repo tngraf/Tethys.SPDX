@@ -1,12 +1,12 @@
 ﻿<!-- 
-SPDX-FileCopyrightText: (c) 2019-2023 T. Graf
+SPDX-FileCopyrightText: (c) 2019-2026 T. Graf
 SPDX-License-Identifier: Apache-2.0
 -->
 
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>

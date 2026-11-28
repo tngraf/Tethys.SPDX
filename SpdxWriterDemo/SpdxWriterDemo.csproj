@@ -1,5 +1,5 @@
 ﻿<!-- 
-SPDX-FileCopyrightText: (c) 2024-2025 T. Graf
+SPDX-FileCopyrightText: (c) 2024-2026 T. Graf
 SPDX-License-Identifier: Apache-2.0
 -->
 
@@ -7,7 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net8.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<Copyright>Copyright © 2024 T. Graf</Copyright>

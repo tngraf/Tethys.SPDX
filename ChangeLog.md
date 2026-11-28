@@ -12,6 +12,7 @@ SPDX-License-Identifier: Apache-2.0
   parsed leniently:
   * missing operand, e.g. `MIT AND`, `(MIT AND)`, `AND MIT`, `()`.
   * trailing tokens, e.g. `MIT ISC`, `MIT )`, `MIT WITH`.
+* SUpport .net 10
 
 ## 2.2.0 (2026-04-14)
 

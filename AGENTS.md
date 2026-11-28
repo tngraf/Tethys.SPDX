@@ -24,17 +24,17 @@ Dependency order (bottom → top):
 
 | Project | TFM | Purpose | Deps |
 |---|---|---|---|
-| `Tethys.SPDX.Interfaces` | ns2.0;net6;net8 | `ISpdxLicenseInfo`, `IKnownLicenseManager`, exception/list interfaces | System.Text.Json (ns2.0/net6) |
+| `Tethys.SPDX.Interfaces` | ns2.0;net6;net8;net10 | `ISpdxLicenseInfo`, `IKnownLicenseManager`, exception/list interfaces | System.Text.Json (ns2.0/net6) |
 | `Tethys.SPDX.ExpressionParser` | ns2.0 | SPDX license expression parser (`SpdxExpressionParser.Parse`) → AST (`SpdxAndExpression`, `SpdxOrExpression`, `SpdxWithExpression`, `SpdxScopedExpression`, `SpdxLicenseExpression`, `SpdxLicenseReference`) | none, no JSON |
 | `Tethys.SPDX.Support` | ns2.0 | `IoSupport` helpers | none |
-| `Tethys.SPDX.KnownLicenses` | ns2.0;net6;net8 | `KnownLicenseManager`: loads `license-list-data` JSON | Interfaces, Tethys.Logging, System.Text.Json (ns2.0) |
+| `Tethys.SPDX.KnownLicenses` | ns2.0;net6;net8;net10 | `KnownLicenseManager`: loads `license-list-data` JSON | Interfaces, Tethys.Logging, System.Text.Json (ns2.0) |
 | `Tethys.SPDX.Model` | ns2.0 | SPDX 2.3 data model (`SpdxDocument`, `SpdxPackage`, `SpdxFile`, `SpdxSnippet`, `RelationShip`, `License/*`, `Pointer/*`), Newtonsoft JsonConverters | ExpressionParser, Interfaces, Newtonsoft.Json |
-| `Tethys.SPDX.SimpleSpdxParser` | ns2.0;net6;net8 | `RdfParser`, `JsonParser`, `LicenseInfoFactory`, `DataManager`; `*ForParsing` = internal intermediate types | KnownLicenses, Model, Support, Tethys.Xml, Tethys.Logging, Newtonsoft |
+| `Tethys.SPDX.SimpleSpdxParser` | ns2.0;net6;net8;net10 | `RdfParser`, `JsonParser`, `LicenseInfoFactory`, `DataManager`; `*ForParsing` = internal intermediate types | KnownLicenses, Model, Support, Tethys.Xml, Tethys.Logging, Newtonsoft |
 | `Tethys.SPDX.Writer` | ns2.0 | `JsonWriter` | KnownLicenses, Model, Newtonsoft |
 
 Other:
-- `*.Test` — MSTest, all net8.0. No .NET Framework targets. Libs stay `netstandard2.0` so .NET Framework consumers still work.
-- `SpdxParserDemo`, `SpdxWriterDemo` — net8.0 console demos.
+- `*.Test` — MSTest, all net10.0. No .NET Framework targets. Libs stay `netstandard2.0` so .NET Framework consumers still work.
+- `SpdxParserDemo`, `SpdxWriterDemo` — net10.0 console demos.
 - `license-list-data/` — vendored copy of spdx/license-list-data JSON (`licenses.json`, `exceptions.json`, `details/`, `exceptions/`). Generated upstream data. Don't hand-edit.
 - `TestData/` — sample SPDX docs (RDF + JSON, mostly FOSSology output).
 - `SBOM/` — CycloneDX + SPDX SBOM of this repo.
