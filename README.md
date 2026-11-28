@@ -118,15 +118,15 @@ dotnet run --project .\SpdxParserDemo\SpdxParserDemo.csproj .\TestData\SPDXJSONE
 
 ### Requisites
 
-* Visual Studio 2022
+* Visual Studio 2026
 * NuGet access
 
 ### Required NuGet Packages
 
-* Tethys.Logging, version 1.6.1
+* Tethys.Logging, version 2.0.0
 * Tethys.Xml, version 1.1.0
-* (Newtonsoft.Json, version 13.0.3)
-* (System.Text,Json, version 8.0.3)
+* (Newtonsoft.Json, version 13.0.4)
+* (System.Text,Json, version 8.0.5)
 
 ### Build Solution
 
