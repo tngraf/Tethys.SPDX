@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // <copyright file="ReferenceType.cs" company="Tethys">
-//   Copyright (C) 2018-2024 T. Graf
+//   Copyright (C) 2018-2026 T. Graf
 // </copyright>
 //
 // Licensed under the Apache License, Version 2.0.
@@ -14,8 +14,6 @@
 
 namespace Tethys.SPDX.Model
 {
-    using Newtonsoft.Json;
-
     /// <summary>
     /// Type of external reference.
     /// </summary>
@@ -32,12 +30,12 @@ namespace Tethys.SPDX.Model
         Cpe23Type,
 
         /// <summary>
-        /// A reference to the published security advisory
+        /// A reference to the published security advisory.
         /// </summary>
         Advisory,
 
         /// <summary>
-        /// A reference to the source code with a fix for the vulnerability
+        /// A reference to the source code with a fix for the vulnerability.
         /// </summary>
         Fix,
 
@@ -47,7 +45,7 @@ namespace Tethys.SPDX.Model
         Url,
 
         /// <summary>
-        /// A SW-ID.
+        /// An SW-ID.
         /// </summary>
         SwId,
 
