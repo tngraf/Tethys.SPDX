@@ -151,6 +151,13 @@ namespace Tethys.SPDX.ExpressionParser
 
             var expr = ParseOr(context);
 
+            // all tokens must have been consumed
+            if (GetCurrentToken(context) != null)
+            {
+                throw new SpdxExpressionException(
+                    $"Unexpected token: {context.Tokens[context.Position]}");
+            } // if
+
             return expr;
         } // Parse()
 
@@ -162,6 +169,12 @@ namespace Tethys.SPDX.ExpressionParser
         {
             SpdxExpression expression;
             var currentToken = GetCurrentToken(context);
+            if (currentToken == null)
+            {
+                throw new SpdxExpressionException(
+                    "Unexpected end of expression, license expected.");
+            } // if
+
             if (currentToken.Type == TokenType.Left)
             {
                 expression = ParseScopedExpression(context);
@@ -172,7 +185,7 @@ namespace Tethys.SPDX.ExpressionParser
             } // if
 
             currentToken = GetCurrentToken(context);
-            while (currentToken.Type == TokenType.And)
+            while (currentToken?.Type == TokenType.And)
             {
                 GetNextToken(context);
                 expression = new SpdxAndExpression(expression, ParseAnd(context));
@@ -208,7 +221,7 @@ namespace Tethys.SPDX.ExpressionParser
         {
             GetNextToken(context);
             var expression = ParseOr(context);
-            if (GetCurrentToken(context).Type != TokenType.Right)
+            if (GetCurrentToken(context)?.Type != TokenType.Right)
             {
                 throw new SpdxExpressionException("Unexpected end of expression.");
             } // if
@@ -281,7 +294,8 @@ namespace Tethys.SPDX.ExpressionParser
                 return new SpdxLicenseReference(token.Value);
             } // if
 
-            return null;
+            throw new SpdxExpressionException(
+                $"License expected, found: {context.Tokens[context.Position]}");
         } // ParseLicense()
 
         /// <summary>
@@ -386,14 +400,19 @@ namespace Tethys.SPDX.ExpressionParser
         /// </summary>
         /// <param name="context">The parser context.</param>
         /// <returns>A <see cref="Token"/> or null.</returns>
+        /// <remarks>
+        /// Always advances the position, at most to <c>Tokens.Length</c>,
+        /// so that the end of the expression can be detected via
+        /// <see cref="GetCurrentToken"/> returning <c>null</c>.
+        /// </remarks>
         private static Token GetNextToken(ParserContext context)
         {
-            if (context.Position < context.Tokens.Length - 1)
+            if (context.Position < context.Tokens.Length)
             {
-                return GetToken(context.Tokens[++context.Position], context);
+                context.Position++;
             } // if
 
-            return null;
+            return GetCurrentToken(context);
         } // GetNextToken()
 
         /// <summary>

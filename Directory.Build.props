@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 <Project>
 	<PropertyGroup>
-		<Version>2.2.0</Version>
-		<FileVersion>2.2.0</FileVersion>
+		<Version>2.3.0</Version>
+		<FileVersion>2.3.0</FileVersion>
 		<Company>Tethys</Company>
 		<Copyright>Copyright © 2019-2026 T. Graf</Copyright>
 		<Authors>T. Graf</Authors>
