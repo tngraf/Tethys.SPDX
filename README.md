@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 # Tethys.SPDX
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
-[![Build status](https://ci.appveyor.com/api/projects/status/beu5qpnvi2urf0i0?svg=true)](https://ci.appveyor.com/project/tngraf/tethys-spdx)
-[![Nuget](https://img.shields.io/badge/nuget-2.1.3-brightgreen.svg)](https://www.nuget.org/packages/Tethys.SPDX.KnownLicenses/2.1.3)
+[![CI](https://github.com/tngraf/Tethys.SPDX/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/tngraf/Tethys.SPDX/actions/workflows/ci.yml)
+[![Nuget](https://img.shields.io/badge/nuget-2.3.0-brightgreen.svg)](https://www.nuget.org/packages/Tethys.SPDX.KnownLicenses/2.1.3)
 [![REUSE status](https://api.reuse.software/badge/git.fsfe.org/reuse/api)](https://api.reuse.software/info/git.fsfe.org/reuse/api)
-[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-brightgreen)](https://github.com/tngraf/Tethys.Dgml/blob/master/SBOM/sbom.cyclonedx.xml)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-brightgreen)](https://github.com/tngraf/Tethys.SPDX/blob/master/SBOM/sbom.cyclonedx.xml)
 
 The [Software Package Data Exchange (SPDX)](https://spdx.dev/) is an open standard for describing a software bill of material.
 SPDX focuses especially on licensing and copyright information.
