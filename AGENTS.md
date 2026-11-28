@@ -1,3 +1,8 @@
+<!-- 
+SPDX-FileCopyrightText: (c) 2026 T. Graf
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # AGENTS.md
 
 This file provides guidance to AI when working with code in this repository.
