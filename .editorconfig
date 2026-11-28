@@ -1,4 +1,4 @@
-﻿# SPDX-FileCopyrightText: (c) 2019-2023 T. Graf
+﻿# SPDX-FileCopyrightText: (c) 2019-2026 T. Graf
 # SPDX-License-Identifier: Apache-2.0
 
 # C# files
@@ -13,7 +13,6 @@ tab_width = 4
 
 # New line preferences
 end_of_line = crlf
-insert_final_newline = false
 
 # Set default charset
 charset = utf-8
